@@ -22,24 +22,30 @@ abstract class BaseRepository {
             Log.e("SAFE_API", "Body = ${e.response()?.errorBody()?.string()}")
 
             val errorMessage = try {
-                val jsonObject = JsonParser.parseString(errorBody).asJsonObject
-
-
-                var finalError: String? = if (jsonObject.has("message")) jsonObject.get("message").asString else null
-
-                val dataElement = jsonObject.get("data")
-                if (dataElement != null && dataElement.isJsonObject) {
-                    val dataObj = dataElement.asJsonObject
-
-                    val firstKey = dataObj.keySet().firstOrNull()
-                    if (firstKey != null) {
-                        finalError = dataObj.get(firstKey).asString
-                    }
+                if (errorBody.isNullOrEmpty()) {
+                    Pair(ErrorTarget.GENERAL, "Lỗi từ máy chủ (Mã ${e.code()})")
                 }
+                else {
+                    val jsonObject = JsonParser.parseString(errorBody).asJsonObject
 
 
-                getErrorTargetAndMessage(finalError)
+                    var finalError: String? = if (jsonObject.has("message")) jsonObject.get("message").asString else null
+
+                    val dataElement = jsonObject.get("data")
+                    if (dataElement != null && dataElement.isJsonObject) {
+                        val dataObj = dataElement.asJsonObject
+
+                        val firstKey = dataObj.keySet().firstOrNull()
+                        if (firstKey != null) {
+                            finalError = dataObj.get(firstKey).asString
+                        }
+                    }
+
+
+                    getErrorTargetAndMessage(finalError)
+                }
             } catch (e: Exception) {
+                Log.e("TEST_CASE", "Lỗi Gốc: ${e.message}", e)
                 Pair(ErrorTarget.GENERAL, "Lỗi dữ liệu lấy từ máy chủ")
             }
 
