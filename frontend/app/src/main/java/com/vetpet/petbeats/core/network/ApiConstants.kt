@@ -71,9 +71,4 @@ object ApiConstants {
     const val UPLOAD = "/api/v1/media/upload"
     const val PROFILEUSER = "/api/v1/user/profile"
     const val CHANGEPASSWORDUSER = "/api/v1/user/change-password"
-
-
-    //Chatbot
-    const val CHATBOT = "/api/v1/chat"
-
 }

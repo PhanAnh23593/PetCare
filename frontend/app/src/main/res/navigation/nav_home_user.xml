@@ -10,11 +10,6 @@
         android:label="bookFragment"/>
 
     <fragment
-        android:id="@+id/chatbotFragment"
-        android:name="com.vetpet.petbeats.ui.home_user.chatbot.ChatbotFragment"
-        android:label="chatbotFragmnet"/>
-
-    <fragment
         android:id="@+id/locketFragment"
         android:name="com.vetpet.petbeats.ui.home_user.locket.LocketFragment"
         android:label="locketFragment"/>

@@ -10,7 +10,6 @@ import com.vetpet.petbeats.data.remote.model.calendar.auth.response.ForgotPasswo
 import com.vetpet.petbeats.data.remote.model.calendar.auth.response.OtpResponse
 import com.vetpet.petbeats.data.remote.model.calendar.home_user.request.AddFriendRequest
 import com.vetpet.petbeats.data.remote.model.calendar.home_user.request.ChangePasswordUserRequest
-import com.vetpet.petbeats.data.remote.model.calendar.home_user.request.ChatRequest
 import com.vetpet.petbeats.data.remote.model.calendar.home_user.request.CreateAppointmentRequest
 import com.vetpet.petbeats.data.remote.model.calendar.home_user.request.CreatePostLocketRequest
 import com.vetpet.petbeats.data.remote.model.calendar.home_user.request.DeviceTokenFireBaseRequest
@@ -28,7 +27,6 @@ import com.vetpet.petbeats.data.remote.model.calendar.home_user.response.SearchR
 import com.vetpet.petbeats.data.remote.model.calendar.home_user.response.TakeAppointmentResponse
 import com.vetpet.petbeats.data.remote.model.calendar.home_user.response.TakeBookingResponse
 import com.vetpet.petbeats.data.remote.model.calendar.home_user.response.UpdateProfileResponse
-import com.vetpet.petbeats.data.remote.model.calendar.home_user.response.chatbotresponse.ChatResponse
 import okhttp3.MultipartBody
 import retrofit2.http.Body
 import retrofit2.http.GET
@@ -118,11 +116,6 @@ interface ApiUserHome {
 
     @POST(ApiConstants.CHANGEPASSWORDUSER)
     suspend fun changePasswordUser(@Body request: ChangePasswordUserRequest): ApiResponse<Any>
-
-    @POST(ApiConstants.CHATBOT)
-    suspend fun chatBot(@Body request: ChatRequest): ApiResponse<ChatResponse>
-
-
 
     @POST(ApiConstants.FORGOTPASSWORD)
     suspend fun forgotpassword(@Body request: ForgotPasswordRequest): ApiResponse<ForgotPasswordResponse>

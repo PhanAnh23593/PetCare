@@ -27,7 +27,6 @@ import com.vetpet.petbeats.ui.auth.activitymain.AuthActivity
 import com.vetpet.petbeats.ui.home_clinic.informationclinic.InformationClinicState
 import com.vetpet.petbeats.ui.home_clinic.schedulelist.ScheduleListViewModel
 import com.vetpet.petbeats.ui.home_clinic.schedulelist.ScheduleListViewModelFactory
-import com.vetpet.petbeats.ui.home_user.chatbot.ChatbotEvent
 import kotlinx.coroutines.launch
 import kotlin.getValue
 
