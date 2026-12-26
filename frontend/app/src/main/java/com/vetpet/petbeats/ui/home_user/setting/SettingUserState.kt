@@ -8,4 +8,5 @@ data class SettingUserState (
     val address: String = "",
     val email: String = "",
     val password: String = "",
+    val hobby: String = ""
 )

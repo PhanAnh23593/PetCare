@@ -53,7 +53,9 @@ class SettingUserViewModel(
                         address = data.homeAddress.orEmpty(),
                         image = data.avatar.orEmpty(),
                         email = data.email,
+                        hobby = data.hobby.orEmpty()
                     )
+                    Log.d("email", "email: ${data.email}")
                 }
                 is DataResult.Error -> {
                     Log.d("TEST_CASE", "lỗi trả: ${result.target} và message ${result.message}")
