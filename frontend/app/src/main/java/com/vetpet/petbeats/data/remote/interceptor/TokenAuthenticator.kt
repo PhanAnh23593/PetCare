@@ -28,7 +28,9 @@ class TokenAuthenticator(
             val refreshResponse = apiAuth.refresh(request).execute()
 
             if (refreshResponse.isSuccessful) {
-                val newToken = refreshResponse.body()
+                val apiResponse = refreshResponse.body()
+                val newToken = apiResponse?.data
+
 
                 if (newToken != null) {
                     // 1. Cứu thành công! Lưu ngay cặp token mới vào máy

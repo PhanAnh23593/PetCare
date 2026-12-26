@@ -37,5 +37,5 @@ interface ApiAuth {
     suspend fun resetpassword(@Body request: ResetPasswordRequest): ApiResponse<Nothing>
 
     @POST(ApiConstants.REFRESH)
-    fun refresh(@Body request: RefreshTokenRequest): Call<LoginResponse>
+    fun refresh(@Body request: RefreshTokenRequest): Call<ApiResponse<LoginResponse>>
 }
