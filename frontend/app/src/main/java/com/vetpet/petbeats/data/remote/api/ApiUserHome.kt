@@ -8,21 +8,14 @@ import com.vetpet.petbeats.data.remote.model.calendar.auth.request.OtpRequest
 import com.vetpet.petbeats.data.remote.model.calendar.auth.request.ResetPasswordRequest
 import com.vetpet.petbeats.data.remote.model.calendar.auth.response.ForgotPasswordResponse
 import com.vetpet.petbeats.data.remote.model.calendar.auth.response.OtpResponse
-import com.vetpet.petbeats.data.remote.model.calendar.home_user.request.AddFriendRequest
 import com.vetpet.petbeats.data.remote.model.calendar.home_user.request.ChangePasswordUserRequest
 import com.vetpet.petbeats.data.remote.model.calendar.home_user.request.CreateAppointmentRequest
-import com.vetpet.petbeats.data.remote.model.calendar.home_user.request.CreatePostLocketRequest
 import com.vetpet.petbeats.data.remote.model.calendar.home_user.request.DeviceTokenFireBaseRequest
-import com.vetpet.petbeats.data.remote.model.calendar.home_user.request.LinkFriendRequest
 import com.vetpet.petbeats.data.remote.model.calendar.home_user.request.UpdateProfileRequest
-import com.vetpet.petbeats.data.remote.model.calendar.home_user.response.AddFriendResponse
 import com.vetpet.petbeats.data.remote.model.calendar.home_user.response.AppointmentIdResponse
 import com.vetpet.petbeats.data.remote.model.calendar.home_user.response.ClinicIdResponse
 import com.vetpet.petbeats.data.remote.model.calendar.home_user.response.CreateAppointmentResponse
-import com.vetpet.petbeats.data.remote.model.calendar.home_user.response.CreatePostLocketResponse
-import com.vetpet.petbeats.data.remote.model.calendar.home_user.response.LinkFriendResponse
 import com.vetpet.petbeats.data.remote.model.calendar.home_user.response.LocationResponse
-import com.vetpet.petbeats.data.remote.model.calendar.home_user.response.MyPostLocketResponse
 import com.vetpet.petbeats.data.remote.model.calendar.home_user.response.SearchResponse
 import com.vetpet.petbeats.data.remote.model.calendar.home_user.response.TakeAppointmentResponse
 import com.vetpet.petbeats.data.remote.model.calendar.home_user.response.TakeBookingResponse
@@ -125,56 +118,4 @@ interface ApiUserHome {
 
     @POST(ApiConstants.RESETPASSWORD)
     suspend fun resetpassword(@Body request: ResetPasswordRequest): ApiResponse<Nothing>
-
-
-
-    @POST(ApiConstants.CREATEPOSTLOCKET)
-    suspend fun createPostLocket(@Body request: CreatePostLocketRequest): ApiResponse<CreatePostLocketResponse>
-
-    @GET(ApiConstants.GETMYLOCKET)
-    suspend fun getMyPostLocket(
-        @Query("lastPostId") lastPostId: Int?,
-        @Query("size") size: Int = 10
-    ): ApiResponse<MyPostLocketResponse>
-
-    @GET(ApiConstants.GETFEEDSLOCKET)
-    suspend fun getMyFeedLocket(
-        @Query("lastPostId") lastPostId: Int?,
-        @Query("size") size: Int = 10
-    ): ApiResponse<MyPostLocketResponse>
-
-    @POST(ApiConstants.REJECTFRIENDLOCKET)
-    suspend fun rejectFriendLocket(
-        @Path("requestId") requestId: Int
-    ): ApiResponse<Any>
-
-    @POST(ApiConstants.SENDFRIENDLOCKET)
-    suspend fun sendFriendLocket(@Body request: AddFriendRequest): ApiResponse<AddFriendResponse>
-
-    @POST(ApiConstants.ACCEPTFRIENDLOCKET)
-    suspend fun acceptFriendLocket(
-        @Path("requestId") requestId: Int
-    ): ApiResponse<Any>
-
-    @GET(ApiConstants.GETPENDINGFRIENDLOCKET)
-    suspend fun getPendingFriendLocket(): ApiResponse<List<AddFriendResponse>>
-
-    @GET(ApiConstants.GETMYFRIENDLOCKET)
-    suspend fun getMyFriendLocket(): ApiResponse<List<AddFriendResponse>>
-
-    @GET(ApiConstants.LOCKETLINK)
-    suspend fun getLocketLink(): ApiResponse<String>
-
-    @POST(ApiConstants.FINDFRIEND)
-    suspend fun findFriend(@Body request: LinkFriendRequest): ApiResponse<LinkFriendResponse>
-
-    @POST(ApiConstants.UNFRIEND)
-    suspend fun unFriend(
-        @Path("friendId") friendId: Int
-    ): ApiResponse<Unit>
-
-    @POST(ApiConstants.DELETEPOSTLOCKET)
-    suspend fun deletePost(
-        @Path("postId") postId: Int?
-    ): ApiResponse<Unit>
 }

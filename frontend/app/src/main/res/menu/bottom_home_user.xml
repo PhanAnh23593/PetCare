@@ -6,11 +6,6 @@
         android:title="Đặt lịch"/>
 
     <item
-        android:id="@+id/splashLocketFragment"
-        android:icon="@drawable/locket"
-        android:title="Locket"/>
-
-    <item
         android:id="@+id/settingUserFragment"
         android:icon="@drawable/pet"
         android:title="Cài đặt"/>
