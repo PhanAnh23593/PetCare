@@ -3,7 +3,7 @@ package com.vetpet.petbeats.core.network
 object ApiConstants {
 
     //Servers
-    const val BASE_URL = "http://petcare23593.duckdns.org"
+    const val BASE_URL = "https://petcare23593.duckdns.org"
 
 
     //Authentication
